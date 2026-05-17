@@ -462,7 +462,7 @@ def _render_gallery(resp: TravelResponse) -> None:
     for i, url in enumerate(urls):
         with cols[i % 3]:
             try:
-                st.image(url, use_column_width=True)
+                st.image(url, width="stretch")
             except Exception:
                 st.caption("⚠ Image unavailable")
 
