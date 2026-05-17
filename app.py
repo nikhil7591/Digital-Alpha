@@ -35,7 +35,30 @@ except ImportError:
 
 try:
     import nest_asyncio
-    nest_asyncio.apply()
+    import asyncio
+
+    try:
+        # Try to patch the currently running event loop. Some hosted
+        # environments (Streamlit Cloud, uvloop-based loops, or Python 3.14
+        # loop implementations) raise a ValueError when nest_asyncio tries to
+        # patch them. Catch and ignore any errors so the app can continue.
+        loop = None
+        try:
+            loop = asyncio.get_event_loop()
+        except Exception:
+            loop = None
+
+        try:
+            if loop is not None:
+                nest_asyncio.apply(loop)
+            else:
+                nest_asyncio.apply()
+        except Exception:
+            # Best-effort: if patching the loop fails, continue without patching.
+            pass
+    except Exception:
+        # Any unexpected errors while handling nest_asyncio should not stop the app.
+        pass
 except ImportError:
     pass
 
