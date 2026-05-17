@@ -128,4 +128,6 @@ NexTrip/
 ```
 
 ## 📜 License
-This project is open-source and available under the [MIT License](LICENSE).
+This project is open-source and available for learning, personal use, and development purposes.
+
+Feel free to explore, modify, and improve the project.
