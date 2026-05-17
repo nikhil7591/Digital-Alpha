@@ -16,6 +16,8 @@ All data comes from TravelResponse — nothing hardcoded.
 """
 from __future__ import annotations
 
+from typing import Any
+
 import os
 import time
 import uuid
@@ -576,7 +578,7 @@ def _sidebar() -> None:
                 
                 # Check for Material icon support
                 import inspect
-                kwargs = {"use_container_width": True}
+                kwargs: dict[str, Any] = {"use_container_width": True}
                 if "icon" in inspect.signature(st.button).parameters:
                     kwargs["icon"] = f":material/{material}:"
                     btn_label = name
@@ -1196,32 +1198,17 @@ def main() -> None:
     if st.session_state.current_page == "Home":
         # ── Top search bar ────────────────────────────────────────────────────────
         with st.form("search_form", border=False):
-            col_q, col_btn, col_badges = st.columns([5, 1, 3], gap="small")
+            col_q, col_btn = st.columns([8, 1], gap="small")
             with col_q:
                 typed = st.text_input(
                     "query",
                     value=st.session_state.get("pending_query") or "",
-                    placeholder='🔍  Plan a trip to Paris…',
+                    placeholder='🔍  Plan a trip to India…',
                     key="_qfield",
                     label_visibility="collapsed",
                 )
             with col_btn:
                 clicked = st.form_submit_button("Send ➤", type="primary", use_container_width=True)
-                
-            with col_badges:
-                st.markdown('''
-                <div style="display:flex; justify-content:flex-end; gap:12px; height:42px; align-items:center;">
-                    <div style="display:flex; align-items:center; gap:6px; background:rgba(34,197,94,0.1); border:1px solid rgba(74,222,128,.2); padding:6px 14px; border-radius:20px; color:#4ade80; font-size:12px; font-weight:600;">
-                        <span style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;box-shadow: 0 0 6px #4ade80;"></span> Live Data
-                    </div>
-                    <div style="display:flex; align-items:center; gap:6px; background:rgba(99,102,241,0.12); border:1px solid rgba(129,140,248,.2); padding:6px 14px; border-radius:20px; color:#818cf8; font-size:12px; font-weight:600;">
-                        <span style="font-size:14px; margin-top:-2px;">👑</span> Free Plan
-                    </div>
-                    <div style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.1); background:transparent; color:#9095b0; font-size:16px; cursor:pointer;">
-                        ⚙️
-                    </div>
-                </div>
-                ''', unsafe_allow_html=True)
 
         # ── Resolve query ─────────────────────────────────────────────────────────
         query: str | None = None
