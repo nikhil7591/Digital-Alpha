@@ -1,7 +1,6 @@
-# 🧭 Multi-Modal Travel Assistant
+# NexTrip — AI Travel Intelligence System
 
-A LangGraph-powered agent that takes any city and returns a rich travel page —
-**written summary + 7-day weather chart + image gallery** — rendered in Streamlit.
+NexTrip is a LangGraph-powered travel assistant that takes any city and returns a rich travel page — **written summary + 7-day weather chart + image gallery** — rendered in Streamlit.
 
 ## Architecture at a glance
 
@@ -87,7 +86,7 @@ pytest
 ## Project layout
 
 ```
-travel-assistant/
+NexTrip/
 ├── app.py                  Streamlit entrypoint
 ├── requirements.txt
 ├── .env.example
