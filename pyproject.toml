@@ -24,3 +24,7 @@ name = "nextrip"
 version = "0.1.0"
 description = "NexTrip — AI Travel Intelligence System"
 readme = "README.md"
+
+[tool.pyright]
+extraPaths = ["."]
+include = ["src", "tests", "app.py"]

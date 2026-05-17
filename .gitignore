@@ -16,21 +16,31 @@ env/
 
 # Secrets
 .env
+.env.*
+
 
 # Data / model cache
 data/chroma/
 .cache/
 huggingface/
 sentence_transformers/
+*.csv
+*.sqlite3
+*.db
+*.db-journal
 
 # Streamlit
 .streamlit/secrets.toml
+.streamlit/
 
-# IDE
+# IDE & OS
 .idea/
 .vscode/
 *.swp
 *.swo
+.DS_Store
+Thumbs.db
+.tempmediaStorage/
 
 # Test / lint caches
 .pytest_cache/
@@ -38,9 +48,6 @@ sentence_transformers/
 .mypy_cache/
 htmlcov/
 .coverage
-
-# macOS
-.DS_Store
 
 # Logs
 *.log

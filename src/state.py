@@ -15,14 +15,14 @@ Design notes
 from __future__ import annotations
 
 from operator import add
-from typing import Annotated, Literal
+from typing import Annotated, Literal, TypedDict
 
 from langchain_core.messages import BaseMessage
 
 from src.schemas import ForecastDay, TravelResponse
 
 
-class AgentState(dict):  # TypedDict-style but subclassing dict for LangGraph compat
+class AgentState(TypedDict, total=False):
     """Full state schema passed between every node in the graph."""
 
     # ── inputs ────────────────────────────────────────────────────────────────

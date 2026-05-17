@@ -153,6 +153,13 @@ def _rule_based_fallback(query: str, prev_city: str) -> RouterDecision:
             loc_type = _infer_location_type(name.lower(), COUNTRIES, INDIAN_STATES)
             return RouterDecision(city=name, location_type=loc_type, intent=intent)
 
+    # If no pattern matches, but query is short (e.g. 1-3 words), assume it's the location itself
+    words = query.strip().split()
+    if len(words) <= 3 and len(words) > 0:
+        name = query.strip().title()
+        loc_type = _infer_location_type(name.lower(), COUNTRIES, INDIAN_STATES)
+        return RouterDecision(city=name, location_type=loc_type, intent=intent)
+
     # Fall back to previous location
     name = prev_city if prev_city != "none" else "Unknown"
     loc_type = _infer_location_type(name.lower(), COUNTRIES, INDIAN_STATES)

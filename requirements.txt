@@ -27,7 +27,6 @@ duckduckgo-search
 
 # ── Data / charts ───────────────────────────────────────────────────────────
 pandas
-plotly
 
 # ── Structured logging ──────────────────────────────────────────────────────
 structlog
